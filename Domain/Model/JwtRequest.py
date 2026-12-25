@@ -1,4 +1,4 @@
 class JwtRequest:
-    def __init__(self, login, password):
-        self.login = login
+    def __init__(self, username, password):
+        self.username = username
         self.password = password

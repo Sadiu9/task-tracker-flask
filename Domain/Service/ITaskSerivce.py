@@ -6,17 +6,17 @@ class ITaskService(ABC):
         pass
 
     @abstractclassmethod
-    def get_task(self, task_id):
+    def get_task(self, task_id, current_user):
         pass
 
     @abstractclassmethod
-    def get_all_tasks(self):
+    def get_all_tasks(self, current_user):
         pass
 
     @abstractclassmethod
-    def delete_task(self, task_id):
+    def delete_task(self, task_id, current_user):
         pass
 
     @abstractclassmethod
-    def patch_task(self, task_id, data):
+    def patch_task(self, task_id, data, current_user):
         pass
