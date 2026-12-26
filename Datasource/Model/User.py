@@ -1,4 +1,7 @@
-class User:
-    def __init__(self, username, password):
-        self.username = username
-        self.password = password
+from Datasource.Storage.db import db
+
+class User(db.Model):
+    __tablename__ = 'users'
+
+    username = db.Column(db.Text, primary_key = True, nullable = False)
+    password = db.Column(db.Text, nullable = False)

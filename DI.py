@@ -7,8 +7,9 @@ from Web.Routes.Controller import Controller
 from Datasource.Storage.InMemoryTaskStorage import TaskStorage
 from Datasource.Storage.db import db
 
-from Datasource.Storage.InMemoryUserStorage import UserStorage
-from Datasource.Repository.InMemoryUserRepository import InMemoryUserRepository
+# from Datasource.Storage.InMemoryUserStorage import UserStorage
+from Datasource.Repository.UserRepository import UserRepository
+# from Datasource.Repository.InMemoryUserRepository import InMemoryUserRepository
 from Domain.Service.UserService import UserService
 from Web.Routes.UserController import UserController
 
@@ -24,11 +25,12 @@ class Container:
 
 def build_container():
     task_storage = db
-    user_storage = UserStorage()
+    #user_storage = UserStorage()
     #storage = TaskStorage()
 
     task_repo = TaskRepository(task_storage)
-    user_repo = InMemoryUserRepository(user_storage)
+    # user_repo = InMemoryUserRepository(user_storage)
+    user_repo = UserRepository(task_storage)
 
     user_service = UserService(user_repo)
     task_service = TaskService(task_repo)
