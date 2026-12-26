@@ -14,38 +14,38 @@ class TaskRepository(ITaskRepository):
         self._storage.session.commit()
         return task
 
-    def get_task(self, task_id):
+    def get_task(self, task_id, owner):
         task = self._storage.session.get(Task, task_id)
-        if task:
+        if task and task.owner == owner:
             return TaskMapper.to_domain(task)
         return None
 
-    def get_all_tasks(self):
-        tasks = self._storage.session.scalars(select(Task)).all()
+    def get_all_tasks(self, owner):
+        tasks = self._storage.session.scalars(select(Task).where(Task.owner == owner)).all()
         new_tasks = list()
         for i in tasks:
             new_tasks.append(TaskMapper.to_domain(i))
         return new_tasks
 
-    def delete_task(self, task_id):
-        task = self._storage.session.get(Task, task_id)
-        if task:
+    def delete_task(self, task_id, owner):
+        task = self._storage.session.get(Task, task_id, owner)
+        if task and task.owner == owner:
             self._storage.session.delete(task)
             self._storage.session.commit()
             return task_id
         return None
 
-    def change_title(self, task_id, data):
+    def change_title(self, task_id, data, owner):
         task = self._storage.session.get(Task, task_id)
-        if task:
+        if task and task.owner == owner:
             task.title = data['title']
             self._storage.session.commit()
             return task_id
         else: return None
 
-    def change_descr(self, task_id, data):
+    def change_descr(self, task_id, data, owner):
         task = self._storage.session.get(Task, task_id)
-        if task:
+        if task and task.owner == owner:
             task.descr = data['descr']
             self._storage.session.commit()
             return task_id

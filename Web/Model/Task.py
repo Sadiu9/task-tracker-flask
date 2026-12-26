@@ -5,3 +5,4 @@ class Task:
     task_id: str | None
     title: str
     descr: str | None
+    owner: str

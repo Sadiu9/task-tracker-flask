@@ -1,5 +1,4 @@
 from Datasource.Storage.db import db
-from sqlalchemy import func
 
 
 class Task(db.Model):
@@ -8,3 +7,4 @@ class Task(db.Model):
     task_id = db.Column(db.Text, primary_key = True, nullable = False)
     title = db.Column(db.Text, nullable = False)
     descr = db.Column(db.Text)
+    owner = db.Column(db.Text, nullable = False)

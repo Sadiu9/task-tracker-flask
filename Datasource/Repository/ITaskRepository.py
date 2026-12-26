@@ -6,21 +6,21 @@ class ITaskRepository(ABC):
         pass
 
     @abstractclassmethod
-    def get_task(self, task_id):
+    def get_task(self, task_id, owner):
         pass
 
     @abstractclassmethod
-    def get_all_tasks(self):
+    def get_all_tasks(self, owner):
         pass
 
     @abstractclassmethod
-    def delete_task(self, task_id):
+    def delete_task(self, task_id, owner):
         pass
 
     @abstractclassmethod
-    def change_title(self, task_id, data):
+    def change_title(self, task_id, data, owner):
         pass
 
     @abstractclassmethod
-    def change_descr(self, task_id, data):
+    def change_descr(self, task_id, data, owner):
         pass
