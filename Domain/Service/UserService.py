@@ -1,5 +1,3 @@
-from flask import request
-
 from Domain.Service.IUserService import IUserService
 from Domain.Service.JwtProvider import JwtProvider
 from Domain.Model.JwtResponse import JwtResponse
@@ -23,3 +21,19 @@ class UserService(IUserService):
             return JwtResponse(TOKEN_TYPE, jwt_access, jwt_refresh)
 
         return ans
+
+    def _user_from_refresh(self, refresh_token):
+        user = JwtProvider.get_username(refresh_token)
+        return user
+
+    def refresh_access_token(self, refresh_token):
+        user = self._user_from_refresh(refresh_token)
+        if user is None:
+            return None
+        return JwtResponse(TOKEN_TYPE, JwtProvider.refresh_access(user), refresh_token)
+
+    def refresh_refresh_token(self, refresh_token):
+        user = self._user_from_refresh(refresh_token)
+        if user is None:
+            return None
+        return JwtResponse(TOKEN_TYPE, JwtProvider.refresh_access(user), JwtProvider.refresh_refresh(user))

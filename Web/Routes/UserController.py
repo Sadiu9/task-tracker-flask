@@ -13,6 +13,8 @@ class UserController:
         self.user_bp.add_url_rule('/api/v1/auth/register', view_func = self.register, methods = ['POST'])
         self.user_bp.add_url_rule('/api/v1/auth/login', view_func = self.login, methods = ['POST'])
         self.user_bp.add_url_rule('/api/v1/me', view_func = self.get_user, methods = ['GET'])
+        self.user_bp.add_url_rule('/api/v1/refresh/access/<string:refresh_token>', view_func = self.refresh_access_token, methods = ['GET'])
+        self.user_bp.add_url_rule('/api/v1/refresh/refresh/<string:refresh_token>', view_func = self.refresh_refresh_token, methods = ['GET'])
 
 
     def register(self):
@@ -47,3 +49,20 @@ class UserController:
         current_user = get_jwt_identity()
         return jsonify({'status': 200,
                         'user': current_user})
+
+    def refresh_access_token(self, refresh_token: str):
+        new_token = self._service.refresh_access_token(refresh_token)
+        if new_token is None:
+            return jsonify({'error': 'Invalid or expired refresh token'}), 401
+        return jsonify({
+            "access_token":new_token.access_token
+        })
+
+    def refresh_refresh_token(self, refresh_token: str):
+        new_token = self._service.refresh_refresh_token(refresh_token)
+        if new_token is None:
+            return jsonify({'error': 'Invalid or expired refresh token'}), 401
+        return jsonify({
+            'access_token': new_token.access_token,
+            'refresh_token': new_token.refresh_token
+        })
